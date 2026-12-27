@@ -40,7 +40,7 @@ const RegisterPage = () => {
     setLoading(false);
 
     if (result.success) {
-      toast.success('Account created! Welcome to PrecisionFlow.');
+      toast.success('Account created! Welcome to LinkFlow.');
       navigate(ROUTES.DASHBOARD);
     } else {
       toast.error(result.error || 'Registration failed.');

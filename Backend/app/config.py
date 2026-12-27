@@ -7,10 +7,13 @@ All secrets live here — never hardcoded anywhere else.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import List
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 class Settings(BaseSettings):
@@ -33,15 +36,16 @@ class Settings(BaseSettings):
     # ── Short links ───────────────────────────────────────────────────────────
     BASE_URL: str = "http://localhost:8000"
 
-    @field_validator("BASE_URL", mode="before")
-    @classmethod
-    def auto_detect_render_url(cls, v: str) -> str:
+    @model_validator(mode="after")
+    def auto_detect_render_url(self) -> "Settings":
         """Automatically use Render's production URL if deployed there."""
         import os
         render_url = os.environ.get("RENDER_EXTERNAL_URL")
-        if render_url:
-            return render_url
-        return v
+        if render_url and (not self.BASE_URL or self.BASE_URL == "http://localhost:8000"):
+            self.BASE_URL = render_url.rstrip("/")
+        elif isinstance(self.BASE_URL, str):
+            self.BASE_URL = self.BASE_URL.rstrip("/")
+        return self
 
     # ── Google OAuth ──────────────────────────────────────────────────────────
     GOOGLE_CLIENT_ID: str = ""
@@ -53,8 +57,13 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     FRONTEND_URL: str = "http://localhost:3000"
 
+    @field_validator("FRONTEND_URL", mode="after")
+    @classmethod
+    def normalize_frontend_url(cls, v: str) -> str:
+        return v.rstrip("/") if isinstance(v, str) else v
+
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(_ENV_FILE),
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",

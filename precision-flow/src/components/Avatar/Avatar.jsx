@@ -1,8 +1,8 @@
 import React from 'react';
 
 const COLORS = [
-  '#d0bfec', '#cdc2dc', '#ffd8ee', '#c2b1dd',
-  '#bfb4ce', '#edb7d8', '#ebddff', '#dbd0ea',
+  '#f26522', '#115e67', '#2563eb', '#7c3aed',
+  '#059669', '#db2777', '#d97706', '#0891b2',
 ];
 
 const getInitials = (name) => {
@@ -46,7 +46,7 @@ const Avatar = ({ name, src, size = 'md', className = '' }) => {
     fontWeight: 600,
     lineHeight: 1,
     background: src ? 'transparent' : bg,
-    color: '#1a1a2e',
+    color: '#ffffff',
     userSelect: 'none',
   };
 

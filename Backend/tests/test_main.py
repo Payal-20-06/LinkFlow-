@@ -34,4 +34,5 @@ def test_health_check():
         "status": "ok",
         "service": "LinkFlow",
         "version": "1.0.0",
+        "database": "connected",
     }

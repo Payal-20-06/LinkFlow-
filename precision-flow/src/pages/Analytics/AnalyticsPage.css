@@ -68,7 +68,11 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-5) !important;
+  border-top: 3px solid var(--chart-primary);
 }
+.pf-an-kpi:nth-child(2) { border-top-color: var(--chart-secondary); }
+.pf-an-kpi:nth-child(3) { border-top-color: var(--chart-tertiary); }
+.pf-an-kpi:nth-child(4) { border-top-color: var(--chart-5); }
 
 .pf-an-kpi__value {
   font-family: var(--font-display);

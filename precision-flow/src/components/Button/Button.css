@@ -35,7 +35,7 @@
 }
 .pf-btn--primary:hover:not(:disabled) {
   background: var(--color-primary-dim);
-  box-shadow: 0 0 0 4px rgba(208, 191, 236, 0.15);
+  box-shadow: 0 4px 14px var(--color-primary-ring);
   transform: translateY(-1px);
 }
 .pf-btn--primary:active:not(:disabled) {

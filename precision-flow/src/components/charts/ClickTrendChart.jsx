@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   ResponsiveContainer,
-  AreaChart,
-  Area,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -13,16 +13,19 @@ const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
     <div style={{
-      background: 'var(--color-surface-container-highest)',
+      background: 'var(--color-surface)',
       border: '1px solid var(--color-outline-variant)',
-      borderRadius: 'var(--radius)',
+      borderRadius: '10px',
       padding: '10px 14px',
       fontFamily: 'var(--font-body)',
       fontSize: '13px',
+      boxShadow: 'var(--shadow-md)',
     }}>
-      <p style={{ color: 'var(--color-on-surface-variant)', marginBottom: 4, fontSize: 12 }}>{label}</p>
+      <p style={{ color: 'var(--color-on-surface-variant)', marginBottom: 4, fontSize: 12, fontWeight: 600 }}>
+        {label}
+      </p>
       {payload.map((p) => (
-        <p key={p.dataKey} style={{ color: p.color, fontWeight: 600, margin: 0 }}>
+        <p key={p.dataKey} style={{ color: p.color, fontWeight: 700, margin: '2px 0' }}>
           {p.name}: {p.value?.toLocaleString()}
         </p>
       ))}
@@ -32,15 +35,20 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 const ClickTrendChart = ({ data = [], height = 280 }) => (
   <ResponsiveContainer width="100%" height={height}>
-    <AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+    <BarChart
+      data={data}
+      margin={{ top: 10, right: 8, left: -20, bottom: 0 }}
+      barGap={4}
+      barCategoryGap="24%"
+    >
       <defs>
-        <linearGradient id="clickGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%"  stopColor="var(--chart-primary)" stopOpacity={0.25} />
-          <stop offset="95%" stopColor="var(--chart-primary)" stopOpacity={0} />
+        <linearGradient id="clickBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--chart-primary)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--chart-primary)" stopOpacity={0.72} />
         </linearGradient>
-        <linearGradient id="uniqueGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%"  stopColor="var(--chart-secondary)" stopOpacity={0.2} />
-          <stop offset="95%" stopColor="var(--chart-secondary)" stopOpacity={0} />
+        <linearGradient id="uniqueBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--chart-secondary)" stopOpacity={1} />
+          <stop offset="100%" stopColor="var(--chart-secondary)" stopOpacity={0.72} />
         </linearGradient>
       </defs>
       <CartesianGrid stroke="var(--color-outline-variant)" strokeDasharray="4 4" vertical={false} />
@@ -54,30 +62,27 @@ const ClickTrendChart = ({ data = [], height = 280 }) => (
         tick={{ fill: 'var(--color-on-surface-variant)', fontSize: 11, fontFamily: 'var(--font-body)' }}
         axisLine={false}
         tickLine={false}
-        tickFormatter={(v) => v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}
+        tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v)}
       />
-      <Tooltip content={<CustomTooltip />} />
-      <Area
-        type="monotone"
+      <Tooltip
+        content={<CustomTooltip />}
+        cursor={{ fill: 'var(--color-primary-container)', opacity: 0.45, radius: 8 }}
+      />
+      <Bar
         dataKey="clicks"
         name="Total Clicks"
-        stroke="var(--chart-primary)"
-        strokeWidth={2}
-        fill="url(#clickGrad)"
-        dot={false}
-        activeDot={{ r: 5, fill: 'var(--chart-primary)', stroke: '#0f0d11', strokeWidth: 2 }}
+        fill="url(#clickBarGrad)"
+        radius={[7, 7, 2, 2]}
+        maxBarSize={22}
       />
-      <Area
-        type="monotone"
+      <Bar
         dataKey="unique"
         name="Unique Visitors"
-        stroke="var(--chart-secondary)"
-        strokeWidth={2}
-        fill="url(#uniqueGrad)"
-        dot={false}
-        activeDot={{ r: 5, fill: 'var(--chart-secondary)', stroke: '#0f0d11', strokeWidth: 2 }}
+        fill="url(#uniqueBarGrad)"
+        radius={[7, 7, 2, 2]}
+        maxBarSize={22}
       />
-    </AreaChart>
+    </BarChart>
   </ResponsiveContainer>
 );
 

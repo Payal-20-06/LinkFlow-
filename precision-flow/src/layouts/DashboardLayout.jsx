@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
 import Sidebar from '../components/Sidebar/Sidebar';
 import Navbar from '../components/Navbar/Navbar';
+import ThemeCustomizer from '../components/ThemeCustomizer/ThemeCustomizer';
+import { useTheme } from '../context/ThemeContext';
 import './DashboardLayout.css';
 
 const DashboardLayout = ({ children, title }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { preset, sidebarStyle, density } = useTheme();
 
   return (
-    <div className="pf-dash-layout">
+    <div
+      className="lf-app pf-dash-layout"
+      data-dash-theme={preset}
+      data-sidebar-style={sidebarStyle}
+      data-density={density}
+    >
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -17,7 +25,10 @@ const DashboardLayout = ({ children, title }) => {
         />
       )}
 
-      <Sidebar className={sidebarOpen ? 'pf-sidebar--open' : ''} />
+      <Sidebar
+        className={sidebarOpen ? 'pf-sidebar--open' : ''}
+        onNavigate={() => setSidebarOpen(false)}
+      />
 
       <div className="pf-dash-main">
         <Navbar
@@ -28,6 +39,8 @@ const DashboardLayout = ({ children, title }) => {
           {children}
         </main>
       </div>
+
+      <ThemeCustomizer />
     </div>
   );
 };

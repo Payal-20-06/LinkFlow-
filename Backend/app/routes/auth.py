@@ -56,6 +56,7 @@ def _make_token_response(result: dict) -> Token:
             email=user.email,
             plan=user.plan,
             avatar=user.avatar,
+            is_2fa_enabled=user.is_2fa_enabled,
         ),
     )
 
@@ -202,6 +203,12 @@ def change_password(
     """
     from fastapi import HTTPException
 
+    if not current_user.hashed_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This account uses Google Sign-In and does not have a local password.",
+        )
+
     if not verify_password(body.current_password, current_user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -275,7 +282,7 @@ def login_2fa(body: Login2FARequest, db: Session = Depends(get_db)) -> dict:
     if not totp.verify(body.code):
         raise HTTPException(status_code=400, detail="Invalid 2FA code.")
         
-    access_token = create_access_token(data={"sub": str(user.id)})
+    access_token = create_access_token(data={"sub": user.email})
     return {
         "access_token": access_token,
         "token_type": "bearer",

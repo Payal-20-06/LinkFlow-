@@ -47,8 +47,8 @@
 
 .pf-input:focus {
   border-color: var(--color-primary);
-  background: var(--color-surface-container);
-  box-shadow: 0 0 0 3px rgba(208, 191, 236, 0.18);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px var(--color-primary-ring);
 }
 
 .pf-input--icon-left  { padding-left:  var(--space-10); }

@@ -15,6 +15,7 @@ if config.config_file_name is not None:
 
 # Import application's model metadata
 from app.database import Base  # noqa: E402
+import app.models  # noqa: F401, E402
 from app.config import settings
 
 target_metadata = Base.metadata

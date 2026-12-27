@@ -61,13 +61,13 @@
 }
 .pf-404__orb--1 {
   width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(208,191,236,0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(10, 10, 10, 0.06) 0%, transparent 70%);
   top: -100px; right: -100px;
   animation: float 9s ease-in-out infinite;
 }
 .pf-404__orb--2 {
   width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(255,216,238,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(10, 10, 10, 0.04) 0%, transparent 70%);
   bottom: -80px; left: -80px;
   animation: float 11s ease-in-out infinite reverse;
 }

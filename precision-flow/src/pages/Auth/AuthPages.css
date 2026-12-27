@@ -89,13 +89,13 @@
 }
 
 .pf-auth-method-btn--email:hover {
-  border-color: var(--color-primary-dim);
-  background: rgba(208, 191, 236, 0.06);
+  border-color: #0a0a0a;
+  background: #fafafa;
 }
 
 .pf-auth-method-btn--google:hover {
-  border-color: rgba(66, 133, 244, 0.5);
-  background: rgba(66, 133, 244, 0.06);
+  border-color: #0a0a0a;
+  background: #fafafa;
 }
 
 .pf-auth-method-btn svg {
@@ -181,12 +181,12 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(208, 191, 236, 0.1);
-  border: 1px solid rgba(208, 191, 236, 0.25);
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
+  color: #0a0a0a;
 }
 
 .pf-auth-success__title {

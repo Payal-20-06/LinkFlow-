@@ -15,6 +15,8 @@ const authReducer = (state, action) => {
   switch (action.type) {
     case 'AUTH_LOADING':
       return { ...state, isLoading: true, error: null };
+    case 'AUTH_IDLE':
+      return { ...state, isLoading: false };
     case 'AUTH_SUCCESS':
       return {
         ...state,
@@ -79,7 +81,7 @@ export const AuthProvider = ({ children }) => {
       const data = await authService.login(credentials);
       
       if (data.requires_2fa) {
-        dispatch({ type: 'AUTH_LOADING' }); // Just clear loading state soon
+        dispatch({ type: 'AUTH_IDLE' });
         return { success: true, requires_2fa: true, temp_token: data.temp_token };
       }
 

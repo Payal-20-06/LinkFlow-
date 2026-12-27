@@ -41,10 +41,21 @@ const ProfilePage = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
-    await new Promise((r) => setTimeout(r, 800));
-    updateUser(form);
-    setSaving(false);
-    toast.success('Profile updated successfully!');
+    try {
+      const updated = await authService.updateProfile({
+        name: form.name,
+        company: form.company,
+        website: form.website,
+        bio: form.bio,
+      });
+      updateUser(updated);
+      toast.success('Profile updated successfully!');
+    } catch (err) {
+      const detail = err.response?.data?.detail;
+      toast.error(detail || 'Failed to update profile.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleDeleteAccount = async () => {

@@ -1,112 +1,111 @@
 /* ============================================
-   PRECISION FLOW — DESIGN TOKENS
+   LINKFLOW — DESIGN TOKENS & MULTI-THEME SYSTEM
+   Public pages: Minimal Black & White Editorial
+   Dashboard (.lf-app): Vibrant Colorful Themes
    ============================================ */
 
 :root {
-  /* ── Surfaces ── */
-  --color-surface:                  #0f0d11;
-  --color-surface-dim:              #0f0d11;
-  --color-surface-bright:           #2e2b32;
-  --color-surface-container-lowest: #000000;
-  --color-surface-container-low:    #151217;
-  --color-surface-container:        #1b181e;
-  --color-surface-container-high:   #211e25;
-  --color-surface-container-highest:#28242c;
-  --color-surface-variant:          #28242c;
-  --color-surface-tint:             #d0bfec;
+  /* ── Default Public Minimal Black & White Surfaces ── */
+  --color-background:               #ffffff;
+  --color-on-background:            #0a0a0a;
+  --color-surface:                  #ffffff;
+  --color-surface-dim:              #f7f7f8;
+  --color-surface-bright:           #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #fafafa;
+  --color-surface-container:        #ffffff;
+  --color-surface-container-high:   #f4f4f5;
+  --color-surface-container-highest:#ebebee;
+  --color-surface-variant:          #f4f4f5;
+  --color-surface-tint:             #0a0a0a;
 
   /* ── On-Surface ── */
-  --color-on-surface:               #ebe3ee;
-  --color-on-surface-variant:       #afa9b3;
-  --color-inverse-surface:          #fef7fd;
-  --color-inverse-on-surface:       #575459;
+  --color-on-surface:               #0a0a0a;
+  --color-on-surface-variant:       #52525b;
+  --color-inverse-surface:          #0a0a0a;
+  --color-inverse-on-surface:       #ffffff;
 
   /* ── Outline ── */
-  --color-outline:                  #79737d;
-  --color-outline-variant:          #4b464f;
+  --color-outline:                  #d4d4d8;
+  --color-outline-variant:          #e4e4e7;
 
-  /* ── Primary ── */
-  --color-primary:                  #d0bfec;
-  --color-primary-dim:              #c2b1dd;
-  --color-on-primary:               #463a5e;
-  --color-primary-container:        #594c72;
-  --color-on-primary-container:     #ebddff;
-  --color-inverse-primary:          #66597f;
-  --color-primary-fixed:            #dbcaf7;
-  --color-primary-fixed-dim:        #cdbce9;
-  --color-on-primary-fixed:         #3a2e52;
-  --color-on-primary-fixed-variant: #574a70;
+  /* ── Primary (Monochrome Black for public pages) ── */
+  --color-primary:                  #0a0a0a;
+  --color-primary-dim:              #27272a;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #f4f4f5;
+  --color-on-primary-container:     #0a0a0a;
+  --color-primary-ring:             rgba(10, 10, 10, 0.14);
 
   /* ── Secondary ── */
-  --color-secondary:                #cdc2dc;
-  --color-secondary-dim:            #bfb4ce;
-  --color-on-secondary:             #443d51;
-  --color-secondary-container:      #3f384c;
-  --color-on-secondary-container:   #c6bbd4;
-  --color-secondary-fixed:          #eadef8;
-  --color-secondary-fixed-dim:      #dbd0ea;
-  --color-on-secondary-fixed:       #433c50;
-  --color-on-secondary-fixed-variant:#60586e;
+  --color-secondary:                #3f3f46;
+  --color-secondary-dim:            #52525b;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #f4f4f5;
+  --color-on-secondary-container:   #27272a;
 
-  /* ── Tertiary ── */
-  --color-tertiary:                 #ffd8ee;
-  --color-tertiary-dim:             #edb7d8;
-  --color-on-tertiary:              #6e4461;
-  --color-tertiary-container:       #fbc4e6;
-  --color-on-tertiary-container:    #643c58;
-  --color-tertiary-fixed:           #fbc4e6;
-  --color-tertiary-fixed-dim:       #edb7d8;
-  --color-on-tertiary-fixed:        #4f2944;
-  --color-on-tertiary-fixed-variant:#6f4561;
+  /* ── Tertiary / Accent ── */
+  --color-tertiary:                 #18181b;
+  --color-tertiary-dim:             #3f3f46;
+  --color-on-tertiary:              #ffffff;
+  --color-tertiary-container:       #e4e4e7;
+  --color-on-tertiary-container:    #18181b;
+
+  /* ── Status Colors ── */
+  --color-success:                  #16a34a;
+  --color-success-bg:               #ecfdf5;
+  --color-success-border:           #bbf7d0;
+  --color-warning:                  #d97706;
+  --color-warning-bg:               #fffbeb;
+  --color-warning-border:           #fde68a;
+  --color-info:                     #2563eb;
+  --color-info-bg:                  #eff6ff;
+  --color-info-border:              #bfdbfe;
 
   /* ── Error ── */
-  --color-error:                    #f97386;
-  --color-error-dim:                #c44b5f;
-  --color-on-error:                 #490013;
-  --color-error-container:          #871c34;
-  --color-on-error-container:       #ff97a3;
-
-  /* ── Background ── */
-  --color-background:               #0f0d11;
-  --color-on-background:            #ebe3ee;
+  --color-error:                    #dc2626;
+  --color-error-dim:                #b91c1c;
+  --color-on-error:                 #ffffff;
+  --color-error-container:          #fef2f2;
+  --color-on-error-container:       #dc2626;
 
   /* ── Typography ── */
-  --font-display:   'Inter', system-ui, sans-serif;
-  --font-body:      'Inter', system-ui, sans-serif;
+  --font-display:   'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body:      'Inter', system-ui, -apple-system, sans-serif;
   --font-mono:      'JetBrains Mono', 'Fira Code', monospace;
 
   /* ── Font Sizes ── */
-  --text-display-lg:      48px;
-  --text-display-lg-lh:   56px;
-  --text-display-lg-ls:   -0.04em;
+  --text-display-lg:        52px;
+  --text-display-lg-lh:     58px;
+  --text-display-lg-ls:     -0.035em;
 
-  --text-display-lg-mob:  36px;
-  --text-display-lg-mob-lh: 42px;
-  --text-display-lg-mob-ls: -0.02em;
+  --text-display-lg-mob:    34px;
+  --text-display-lg-mob-lh: 40px;
+  --text-display-lg-mob-ls: -0.025em;
 
-  --text-headline-md:     24px;
-  --text-headline-md-lh:  32px;
-  --text-headline-md-ls:  -0.02em;
+  --text-headline-md:       24px;
+  --text-headline-md-lh:    32px;
+  --text-headline-md-ls:    -0.025em;
 
-  --text-body-base:       16px;
-  --text-body-base-lh:    24px;
+  --text-body-base:         15px;
+  --text-body-base-lh:      24px;
 
-  --text-body-sm:         14px;
-  --text-body-sm-lh:      20px;
+  --text-body-sm:           13.5px;
+  --text-body-sm-lh:        20px;
 
-  --text-label-caps:      12px;
-  --text-label-caps-lh:   16px;
-  --text-label-caps-ls:   0.05em;
+  --text-label-caps:        11px;
+  --text-label-caps-lh:     16px;
+  --text-label-caps-ls:     0.07em;
 
-  --text-mono:            13px;
-  --text-mono-lh:         20px;
+  --text-mono:              13px;
+  --text-mono-lh:           20px;
 
   /* ── Border Radius ── */
-  --radius-sm:     0.25rem;   /* 4px */
-  --radius:        0.5rem;    /* 8px */
-  --radius-md:     0.75rem;   /* 12px */
-  --radius-lg:     1rem;      /* 16px */
-  --radius-xl:     1.5rem;    /* 24px */
+  --radius-sm:     6px;
+  --radius:        10px;
+  --radius-md:     12px;
+  --radius-lg:     16px;
+  --radius-xl:     22px;
   --radius-full:   9999px;
 
   /* ── Spacing ── */
@@ -124,35 +123,329 @@
   --space-16:      64px;
   --space-20:      80px;
 
-  --container-max: 1280px;
+  --container-max: 1320px;
   --gutter:        24px;
 
   /* ── Transitions ── */
   --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base:   240ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   380ms cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* ── Elevation (via tonal layers) ── */
-  --elevation-0: var(--color-surface);
-  --elevation-1: var(--color-surface-container-low);
-  --elevation-2: var(--color-surface-container);
-  --elevation-3: var(--color-surface-container-high);
-  --elevation-4: var(--color-surface-container-highest);
+  /* ── Shadows & Glass ── */
+  --shadow-xs:     0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm:     0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md:     0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg:     0 20px 48px rgba(15, 23, 42, 0.12);
+  --glass-bg:      rgba(255, 255, 255, 0.88);
+  --glass-border:  rgba(226, 232, 240, 0.9);
+  --glass-blur:    12px;
 
-  /* ── Glassmorphism ── */
-  --glass-bg:     rgba(27, 24, 30, 0.75);
-  --glass-border: rgba(75, 70, 79, 0.5);
-  --glass-blur:   12px;
+  /* ── Layout ── */
+  --sidebar-width: 252px;
+  --navbar-height: 64px;
 
-  /* ── Sidebar ── */
-  --sidebar-width: 240px;
-  --sidebar-collapsed-width: 64px;
-  --navbar-height: 60px;
+  /* ── Vibrant Chart Palette (Default Sunset) ── */
+  --chart-primary:   #f26522;
+  --chart-secondary: #115e67;
+  --chart-tertiary:  #16a34a;
+  --chart-4:         #f59e0b;
+  --chart-5:         #6366f1;
+  --chart-6:         #ec4899;
 
-  /* ── Chart Colors ── */
-  --chart-primary:   #38bdf8; /* Light Blue */
-  --chart-secondary: #a78bfa; /* Violet */
-  --chart-tertiary:  #f472b6; /* Pink */
-  --chart-4:         #2dd4bf; /* Teal */
-  --chart-5:         #818cf8; /* Indigo */
+  /* ── Accent Gradient & Sidebar Tokens ── */
+  --accent-gradient: linear-gradient(135deg, #f26522 0%, #fb923c 100%);
+  --sidebar-bg:      #ffffff;
+  --sidebar-border:  #e5e7eb;
+  --sidebar-text:    #4b5563;
+  --sidebar-text-strong: #111827;
+  --sidebar-hover:   #f3f4f6;
+  --sidebar-active-bg: #fff3ed;
+  --sidebar-active-text: #f26522;
+}
+
+/* ============================================
+   COLORFUL DASHBOARD THEME PRESETS (.lf-app)
+   ============================================ */
+
+/* 1. SUNSET CORAL & TEAL (Default — SmartHR inspired) */
+.lf-app[data-dash-theme='sunset'] {
+  --color-background:               #f4f6fa;
+  --color-on-background:            #111827;
+  --color-surface:                  #ffffff;
+  --color-surface-dim:              #f1f5f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #f8fafc;
+  --color-surface-container:        #ffffff;
+  --color-surface-container-high:   #f3f6fb;
+  --color-surface-container-highest:#e9eef5;
+  --color-on-surface:               #111827;
+  --color-on-surface-variant:       #64748b;
+  --color-outline:                  #cbd5e1;
+  --color-outline-variant:          #e2e8f0;
+
+  --color-primary:                  #f26522;
+  --color-primary-dim:              #dc5212;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #fff1eb;
+  --color-on-primary-container:     #c2410c;
+  --color-primary-ring:             rgba(242, 101, 34, 0.22);
+
+  --color-secondary:                #115e67;
+  --color-secondary-dim:            #0d4b52;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #e6f4f5;
+  --color-on-secondary-container:   #0f525a;
+
+  --color-tertiary:                 #16a34a;
+  --color-tertiary-container:       #ecfdf5;
+  --color-on-tertiary-container:    #15803d;
+
+  --chart-primary:                  #f26522;
+  --chart-secondary:                #115e67;
+  --chart-tertiary:                 #16a34a;
+  --chart-4:                        #f59e0b;
+  --chart-5:                        #6366f1;
+  --chart-6:                        #ec4899;
+
+  --accent-gradient:                linear-gradient(135deg, #f26522 0%, #f97316 55%, #fb923c 100%);
+  --sidebar-active-bg:              #fff1eb;
+  --sidebar-active-text:            #f26522;
+  --glass-bg:                       rgba(255, 255, 255, 0.92);
+  --glass-border:                   #e2e8f0;
+}
+
+/* 2. OCEAN ELECTRIC (Cobalt + Cyan + Violet + Emerald) */
+.lf-app[data-dash-theme='ocean'] {
+  --color-background:               #f1f5fd;
+  --color-on-background:            #0f172a;
+  --color-surface:                  #ffffff;
+  --color-surface-dim:              #eff6ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #f8faff;
+  --color-surface-container:        #ffffff;
+  --color-surface-container-high:   #eff4ff;
+  --color-surface-container-highest:#e0eaff;
+  --color-on-surface:               #0f172a;
+  --color-on-surface-variant:       #64748b;
+  --color-outline:                  #bfdbfe;
+  --color-outline-variant:          #e2e8f0;
+
+  --color-primary:                  #2563eb;
+  --color-primary-dim:              #1d4ed8;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #eff6ff;
+  --color-on-primary-container:     #1d4ed8;
+  --color-primary-ring:             rgba(37, 99, 235, 0.22);
+
+  --color-secondary:                #0891b2;
+  --color-secondary-dim:            #0e7490;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #ecfeff;
+  --color-on-secondary-container:   #0e7490;
+
+  --color-tertiary:                 #7c3aed;
+  --color-tertiary-container:       #f5f3ff;
+  --color-on-tertiary-container:    #6d28d9;
+
+  --chart-primary:                  #2563eb;
+  --chart-secondary:                #06b6d4;
+  --chart-tertiary:                 #7c3aed;
+  --chart-4:                        #10b981;
+  --chart-5:                        #f59e0b;
+  --chart-6:                        #ec4899;
+
+  --accent-gradient:                linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  --sidebar-active-bg:              #eff6ff;
+  --sidebar-active-text:            #2563eb;
+  --glass-bg:                       rgba(255, 255, 255, 0.92);
+  --glass-border:                   #e2e8f0;
+}
+
+/* 3. ROYAL BERRY (Purple + Rose + Amber + Teal) */
+.lf-app[data-dash-theme='berry'] {
+  --color-background:               #f8f5fe;
+  --color-on-background:            #1e1b4b;
+  --color-surface:                  #ffffff;
+  --color-surface-dim:              #faf5ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #fcfaff;
+  --color-surface-container:        #ffffff;
+  --color-surface-container-high:   #f5f0ff;
+  --color-surface-container-highest:#ede4ff;
+  --color-on-surface:               #18181b;
+  --color-on-surface-variant:       #6b7280;
+  --color-outline:                  #d8b4fe;
+  --color-outline-variant:          #ece7f6;
+
+  --color-primary:                  #7c3aed;
+  --color-primary-dim:              #6d28d9;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #f3e8ff;
+  --color-on-primary-container:     #6d28d9;
+  --color-primary-ring:             rgba(124, 58, 237, 0.22);
+
+  --color-secondary:                #db2777;
+  --color-secondary-dim:            #be185d;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #fdf2f8;
+  --color-on-secondary-container:   #be185d;
+
+  --color-tertiary:                 #0d9488;
+  --color-tertiary-container:       #f0fdfa;
+  --color-on-tertiary-container:    #0f766e;
+
+  --chart-primary:                  #7c3aed;
+  --chart-secondary:                #ec4899;
+  --chart-tertiary:                 #f59e0b;
+  --chart-4:                        #14b8a6;
+  --chart-5:                        #3b82f6;
+  --chart-6:                        #f97316;
+
+  --accent-gradient:                linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  --sidebar-active-bg:              #f3e8ff;
+  --sidebar-active-text:            #7c3aed;
+  --glass-bg:                       rgba(255, 255, 255, 0.92);
+  --glass-border:                   #ece7f6;
+}
+
+/* 4. EMERALD MINT (Emerald + Deep Teal + Orange + Sky) */
+.lf-app[data-dash-theme='emerald'] {
+  --color-background:               #f2faf6;
+  --color-on-background:            #064e3b;
+  --color-surface:                  #ffffff;
+  --color-surface-dim:              #ecfdf5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #f7fdf9;
+  --color-surface-container:        #ffffff;
+  --color-surface-container-high:   #eefaf3;
+  --color-surface-container-highest:#dcfce7;
+  --color-on-surface:               #0f172a;
+  --color-on-surface-variant:       #64748b;
+  --color-outline:                  #a7f3d0;
+  --color-outline-variant:          #e2eee8;
+
+  --color-primary:                  #059669;
+  --color-primary-dim:              #047857;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #ecfdf5;
+  --color-on-primary-container:     #047857;
+  --color-primary-ring:             rgba(5, 150, 105, 0.22);
+
+  --color-secondary:                #0f766e;
+  --color-secondary-dim:            #115e59;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #f0fdfa;
+  --color-on-secondary-container:   #0f766e;
+
+  --color-tertiary:                 #f97316;
+  --color-tertiary-container:       #fff7ed;
+  --color-on-tertiary-container:    #c2410c;
+
+  --chart-primary:                  #059669;
+  --chart-secondary:                #0284c7;
+  --chart-tertiary:                 #f97316;
+  --chart-4:                        #8b5cf6;
+  --chart-5:                        #eab308;
+  --chart-6:                        #ec4899;
+
+  --accent-gradient:                linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --sidebar-active-bg:              #ecfdf5;
+  --sidebar-active-text:            #059669;
+  --glass-bg:                       rgba(255, 255, 255, 0.92);
+  --glass-border:                   #e2eee8;
+}
+
+/* 5. MIDNIGHT NEON (Colorful Dark Mode!) */
+.lf-app[data-dash-theme='midnight'] {
+  --color-background:               #0b1120;
+  --color-on-background:            #f8fafc;
+  --color-surface:                  #131d31;
+  --color-surface-dim:              #0e1626;
+  --color-surface-container-lowest: #090e1a;
+  --color-surface-container-low:    #10192b;
+  --color-surface-container:        #162033;
+  --color-surface-container-high:   #1e2b42;
+  --color-surface-container-highest:#263552;
+  --color-on-surface:               #f1f5f9;
+  --color-on-surface-variant:       #94a3b8;
+  --color-outline:                  #334155;
+  --color-outline-variant:          #24324a;
+
+  --color-primary:                  #fb923c;
+  --color-primary-dim:              #f97316;
+  --color-on-primary:               #0f172a;
+  --color-primary-container:        rgba(251, 146, 60, 0.16);
+  --color-on-primary-container:     #fdba74;
+  --color-primary-ring:             rgba(251, 146, 60, 0.25);
+
+  --color-secondary:                #22d3ee;
+  --color-secondary-dim:            #06b6d4;
+  --color-on-secondary:             #0f172a;
+  --color-secondary-container:      rgba(34, 211, 238, 0.15);
+  --color-on-secondary-container:   #67e8f9;
+
+  --color-tertiary:                 #a78bfa;
+  --color-tertiary-container:       rgba(167, 139, 250, 0.16);
+  --color-on-tertiary-container:    #ddd6fe;
+
+  --color-success:                  #34d399;
+  --color-success-bg:               rgba(52, 211, 153, 0.14);
+  --color-success-border:           rgba(52, 211, 153, 0.3);
+  --color-warning:                  #fbbf24;
+  --color-warning-bg:               rgba(251, 191, 36, 0.14);
+  --color-warning-border:           rgba(251, 191, 36, 0.3);
+  --color-info:                     #38bdf8;
+  --color-info-bg:                  rgba(56, 189, 248, 0.14);
+  --color-info-border:              rgba(56, 189, 248, 0.3);
+
+  --color-error:                    #fb7185;
+  --color-error-container:          rgba(251, 113, 133, 0.16);
+  --color-on-error-container:       #fda4af;
+
+  --chart-primary:                  #fb923c;
+  --chart-secondary:                #22d3ee;
+  --chart-tertiary:                 #34d399;
+  --chart-4:                        #a78bfa;
+  --chart-5:                        #f472b6;
+  --chart-6:                        #fbbf24;
+
+  --accent-gradient:                linear-gradient(135deg, #fb923c 0%, #f472b6 55%, #a78bfa 100%);
+  --sidebar-bg:                     #0f172a;
+  --sidebar-border:                 #1e293b;
+  --sidebar-text:                   #94a3b8;
+  --sidebar-text-strong:            #f8fafc;
+  --sidebar-hover:                  #1e293b;
+  --sidebar-active-bg:              rgba(251, 146, 60, 0.16);
+  --sidebar-active-text:            #fb923c;
+  --glass-bg:                       rgba(15, 23, 42, 0.88);
+  --glass-border:                   #1e293b;
+  --shadow-sm:                      0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-md:                      0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+/* ── Sidebar Style Variants ── */
+.lf-app[data-sidebar-style='dark'] {
+  --sidebar-bg:           #0f172a;
+  --sidebar-border:       #1e293b;
+  --sidebar-text:         #94a3b8;
+  --sidebar-text-strong:  #f8fafc;
+  --sidebar-hover:        rgba(255, 255, 255, 0.06);
+  --sidebar-active-bg:    var(--color-primary);
+  --sidebar-active-text:  #ffffff;
+}
+
+.lf-app[data-sidebar-style='tinted']:not([data-dash-theme='midnight']) {
+  --sidebar-bg:           var(--color-primary-container);
+  --sidebar-border:       var(--color-outline-variant);
+  --sidebar-text:         var(--color-on-surface-variant);
+  --sidebar-text-strong:  var(--color-on-surface);
+  --sidebar-hover:        rgba(255, 255, 255, 0.65);
+  --sidebar-active-bg:    var(--color-primary);
+  --sidebar-active-text:  #ffffff;
+}
+
+/* Compact density option */
+.lf-app[data-density='compact'] {
+  --space-6: 18px;
+  --space-8: 22px;
 }

@@ -88,11 +88,11 @@ const LoginPage = () => {
       <div className="pf-auth-page">
         <div className="pf-auth-page__header">
           <h2 className="pf-auth-page__title">Welcome back</h2>
-          <p className="pf-auth-page__subtitle">Log in to your PrecisionFlow account</p>
+          <p className="pf-auth-page__subtitle">Log in to your LinkFlow account</p>
         </div>
 
         {/* Auth method buttons */}
-        {!showEmailForm && (
+        {!showEmailForm && !show2faForm && (
           <div className="pf-auth-methods anim-fadeInUp">
             <button
               className="pf-auth-method-btn pf-auth-method-btn--email"

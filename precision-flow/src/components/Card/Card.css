@@ -2,6 +2,7 @@
   background: var(--color-surface-container);
   border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
   position: relative;
   overflow: hidden;
   transition:
@@ -20,9 +21,8 @@
 /* ── Hover ── */
 .pf-card--hover:hover {
   border-color: var(--color-outline);
-  background: var(--color-surface-container-high);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-md);
 }
 
 /* ── Glass ── */

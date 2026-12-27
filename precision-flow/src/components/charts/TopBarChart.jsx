@@ -50,10 +50,23 @@ const TopBarChart = ({ data = [], height = 240, dataKey = 'clicks', nameKey = 'c
         tickLine={false}
         width={80}
       />
-      <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(208,191,236,0.06)' }} />
-      <Bar dataKey={dataKey} radius={[0, 4, 4, 0]} maxBarSize={20}>
+      <Tooltip content={<CustomTooltip />} cursor={{ fill: 'var(--color-primary-container)' }} />
+      <Bar dataKey={dataKey} radius={[0, 6, 6, 0]} maxBarSize={20}>
         {data.map((_, i) => (
-          <Cell key={i} fill={i === 0 ? 'var(--chart-primary)' : i === 1 ? 'var(--chart-secondary)' : 'var(--color-surface-container-highest)'} />
+          <Cell
+            key={i}
+            fill={
+              i === 0
+                ? 'var(--chart-primary)'
+                : i === 1
+                ? 'var(--chart-secondary)'
+                : i === 2
+                ? 'var(--chart-tertiary)'
+                : i === 3
+                ? 'var(--chart-4)'
+                : 'var(--chart-5)'
+            }
+          />
         ))}
       </Bar>
     </BarChart>

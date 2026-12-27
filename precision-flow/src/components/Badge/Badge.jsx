@@ -10,7 +10,7 @@ const Badge = ({
   const styles = {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '4px',
+    gap: '5px',
     borderRadius: '9999px',
     fontFamily: 'var(--font-display)',
     fontWeight: 600,
@@ -41,22 +41,32 @@ const Badge = ({
 
 const VARIANT_STYLES = {
   default: {
-    background: 'var(--color-secondary-container)',
-    color: 'var(--color-on-secondary-container)',
+    background: 'var(--color-surface-container-high)',
+    color: 'var(--color-on-surface-variant)',
+    border: '1px solid var(--color-outline-variant)',
   },
   primary: {
     background: 'var(--color-primary-container)',
     color: 'var(--color-on-primary-container)',
   },
+  secondary: {
+    background: 'var(--color-secondary-container)',
+    color: 'var(--color-on-secondary-container)',
+  },
   success: {
-    background: 'rgba(208, 191, 236, 0.15)',
-    color: 'var(--color-primary)',
-    border: '1px solid rgba(208, 191, 236, 0.3)',
+    background: 'var(--color-success-bg)',
+    color: 'var(--color-success)',
+    border: '1px solid var(--color-success-border)',
   },
   warning: {
-    background: 'rgba(255, 216, 238, 0.15)',
-    color: 'var(--color-tertiary)',
-    border: '1px solid rgba(255, 216, 238, 0.3)',
+    background: 'var(--color-warning-bg)',
+    color: 'var(--color-warning)',
+    border: '1px solid var(--color-warning-border)',
+  },
+  info: {
+    background: 'var(--color-info-bg)',
+    color: 'var(--color-info)',
+    border: '1px solid var(--color-info-border)',
   },
   danger: {
     background: 'var(--color-error-container)',

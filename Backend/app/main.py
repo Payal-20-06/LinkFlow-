@@ -92,15 +92,8 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
 # ── Middleware ────────────────────────────────────────────────────────────────
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
-    allow_origin_regex=r"https://.*\.vercel\.app",
-    allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["*"],
-)
-
+# Note: In Starlette/FastAPI, middleware added LAST runs OUTERMOST.
+# Custom HTTP middlewares are registered first so CORSMiddleware wraps them.
 @app.middleware("http")
 async def secure_headers(request: Request, call_next):
     response = await call_next(request)
@@ -118,6 +111,16 @@ async def log_requests(request: Request, call_next):
     response = await call_next(request)
     logger.info("← %s %s %s", request.method, request.url.path, response.status_code)
     return response
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 # ── Routers ───────────────────────────────────────────────────────────────────
@@ -147,15 +150,31 @@ app.include_router(
 
 # ── Health check ──────────────────────────────────────────────────────────────
 @app.get("/health", tags=["Health"], include_in_schema=True)
-def health_check() -> dict:
+def health_check(db: Session = Depends(get_db)) -> dict:
     """
-    Simple liveness probe. Returns 200 when the service is running.
-    Used by Docker health checks, load balancers, and monitoring.
+    Liveness and database readiness probe.
+    Returns 200 when both the service and database are reachable.
     """
+    from sqlalchemy import text
+    try:
+        db.execute(text("SELECT 1"))
+        db_status = "connected"
+    except Exception as exc:
+        logger.error("Health check DB error: %s", exc)
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "status": "degraded",
+                "service": settings.APP_NAME,
+                "version": "1.0.0",
+                "database": "disconnected",
+            },
+        )
     return {
         "status": "ok",
         "service": settings.APP_NAME,
         "version": "1.0.0",
+        "database": db_status,
     }
 
 
@@ -193,7 +212,9 @@ def redirect_short_url(
     except HTTPException as e:
         if e.status_code == status.HTTP_404_NOT_FOUND:
             # Redirect invalid links to the frontend's 404 page
-            frontend_url = settings.CORS_ORIGINS[0] if settings.CORS_ORIGINS else "http://localhost:3000"
+            frontend_url = settings.FRONTEND_URL or (
+                settings.CORS_ORIGINS[0] if settings.CORS_ORIGINS else "http://localhost:3000"
+            )
             return _RedirectResponse(url=f"{frontend_url.rstrip('/')}/404", status_code=status.HTTP_302_FOUND)
         raise
 
@@ -201,7 +222,8 @@ def redirect_short_url(
 # ── Global exception handler ──────────────────────────────────────────────────
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-    """Catch-all handler — prevents internal details leaking to clients."""
+    """Catch-all handler — prevents internal details leaking to clients while preserving CORS."""
+    import re
     logger.error(
         "Unhandled exception on %s %s: %s",
         request.method,
@@ -209,7 +231,16 @@ async def global_exception_handler(request: Request, exc: Exception) -> JSONResp
         exc,
         exc_info=True,
     )
+    headers = {}
+    origin = request.headers.get("origin")
+    if origin and (
+        origin in settings.CORS_ORIGINS
+        or re.fullmatch(r"https://.*\.vercel\.app", origin)
+    ):
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"detail": "An internal server error occurred. Please try again later."},
+        headers=headers,
     )

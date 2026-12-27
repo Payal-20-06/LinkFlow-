@@ -7,7 +7,8 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  // Render free tier instances can take 30-50s on cold start
+  timeout: 60000,
 });
 
 // ── Request interceptor — attach token ──
@@ -22,14 +23,23 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// ── Response interceptor — handle 401 ──
+// ── Response interceptor — handle 401 without wiping login form errors ──
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const requestUrl = error.config?.url || '';
+    const isAuthEndpoint =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register') ||
+      requestUrl.includes('/auth/google') ||
+      requestUrl.includes('/auth/reset-password');
+
+    if (error.response?.status === 401 && !isAuthEndpoint) {
       localStorage.removeItem('pf_token');
       localStorage.removeItem('pf_user');
-      window.location.href = '/login';
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

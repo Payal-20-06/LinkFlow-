@@ -34,7 +34,7 @@ const Toggle = ({ checked, onChange, label }) => (
 
 const SettingsPage = () => {
   const { toast } = useToast();
-  const { user, setUser } = useAuth();
+  const { user, updateUser } = useAuth();
   const [active, setActive] = useState('general');
 
   // States
@@ -79,7 +79,7 @@ const SettingsPage = () => {
         await authService.disable2FA();
         setIs2faEnabled(false);
         setSetup2faOpen(false);
-        if (user) setUser({ ...user, is_2fa_enabled: false });
+        if (user) updateUser({ is_2fa_enabled: false });
         toast.success('2FA disabled successfully');
       } catch (err) {
         toast.error('Failed to disable 2FA');
@@ -99,7 +99,7 @@ const SettingsPage = () => {
       await authService.verify2FA(code2fa);
       setIs2faEnabled(true);
       setSetup2faOpen(false);
-      if (user) setUser({ ...user, is_2fa_enabled: true });
+      if (user) updateUser({ is_2fa_enabled: true });
       toast.success('2FA enabled successfully!');
       setCode2fa('');
     } catch (err) {
